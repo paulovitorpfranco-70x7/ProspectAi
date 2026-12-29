@@ -45,3 +45,22 @@
   font-size: 0.875rem;
   font-weight: 700;
 }
+
+.header__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+}
+
+.header__sign-out {
+  border: none;
+  background: none;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  font: inherit;
+  font-weight: 700;
+}
+
+.header__sign-out:hover {
+  color: var(--color-text);
+}

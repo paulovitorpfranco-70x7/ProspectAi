@@ -1,0 +1,22 @@
+.login-page {
+  display: grid;
+  gap: var(--space-lg);
+  max-width: 420px;
+  margin: 0 auto;
+  padding: var(--space-xl);
+}
+
+.login-page__title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.login-page__form {
+  display: grid;
+  gap: var(--space-md);
+}
+
+.login-page__error {
+  color: var(--color-danger);
+  font-weight: 700;
+}

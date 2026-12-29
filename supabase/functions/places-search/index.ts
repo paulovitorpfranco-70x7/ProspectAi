@@ -6,6 +6,7 @@ import {
   type GoogleReview,
   type TopReview,
 } from './place-details.ts';
+import { isLoggedIn, isValidSearch } from './request-guard.ts';
 import { enrichWebsite, type WebsiteQuality } from './website-enrichment.ts';
 
 const corsHeaders = {
@@ -13,11 +14,6 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
   'Access-Control-Allow-Methods': 'POST, OPTIONS',
 };
-
-interface PlacesSearchRequest {
-  readonly sector: string;
-  readonly city: string;
-}
 
 interface GooglePlace {
   readonly id?: string;
@@ -102,12 +98,23 @@ serve(async (req) => {
     return json({ error: 'Method not allowed' }, 405);
   }
 
-  const authHeader = req.headers.get('Authorization');
-  // Em dev local, o Supabase/Kong já valida a autorização quando verify_jwt=true.
-  // Esta função não revalida o JWT para evitar rejeitar headers válidos do client.
-  void authHeader;
+  const loggedIn = await isLoggedIn(
+    req.headers.get('Authorization'),
+    Deno.env.get('SUPABASE_URL') ?? '',
+    Deno.env.get('SUPABASE_ANON_KEY') ?? '',
+  );
 
-  const { sector, city } = (await req.json()) as PlacesSearchRequest;
+  if (!loggedIn) {
+    return json({ error: 'Login required' }, 401);
+  }
+
+  const search: unknown = await req.json().catch(() => null);
+
+  if (!isValidSearch(search, Object.keys(SEARCH_QUERY_BY_SECTOR))) {
+    return json({ error: 'Invalid sector or city' }, 400);
+  }
+
+  const { sector, city } = search;
   const apiKey = Deno.env.get('GOOGLE_PLACES_API_KEY') ?? '';
 
   if (apiKey.length === 0) {
@@ -122,14 +129,14 @@ serve(async (req) => {
       'X-Goog-FieldMask': [...BASE_PLACE_FIELD_MASK, ...EXPENSIVE_ENRICHMENT_FIELD_MASK].join(','),
     },
     body: JSON.stringify({
-      textQuery: `${SEARCH_QUERY_BY_SECTOR[sector] ?? sector} ${city}`,
+      textQuery: `${SEARCH_QUERY_BY_SECTOR[sector]} ${city}`,
       languageCode: 'pt-BR',
     }),
   });
 
   if (!googleResponse.ok) {
-    const body = await googleResponse.text();
-    return json({ error: 'Google Places request failed', details: body }, googleResponse.status);
+    console.error('Google Places', googleResponse.status, await googleResponse.text());
+    return json({ error: 'Google Places request failed' }, 502);
   }
 
   const payload = (await googleResponse.json()) as GooglePlacesResponse;

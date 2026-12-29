@@ -27,11 +27,27 @@ function makeRepository(client: SupabaseClient<Database>): OutreachRepository {
   return runInInjectionContext(injector, () => new OutreachRepository());
 }
 
-describe('OutreachRepository RPC integration', () => {
+// Estes testes gravam em um Supabase local e precisam de um usuário nele.
+// Sem as variáveis, são pulados em vez de falhar.
+const { SUPABASE_TEST_EMAIL: email, SUPABASE_TEST_PASSWORD: password } = process.env;
+const describeWithSupabase = email && password ? describe : describe.skip;
+
+describeWithSupabase('OutreachRepository RPC integration', () => {
   const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY, {
     auth: { autoRefreshToken: false, persistSession: false },
   });
   const repository = makeRepository(supabase);
+
+  beforeAll(async () => {
+    const { error } = await supabase.auth.signInWithPassword({
+      email: email ?? '',
+      password: password ?? '',
+    });
+
+    if (error !== null) {
+      throw error;
+    }
+  });
 
   beforeEach(async () => {
     await supabase.from('lead_outreach_events').delete().eq('lead_id', LEAD_ID);

@@ -5,8 +5,11 @@
       <span>ProspectAI</span>
     </a>
 
-    <span class="header__badge" aria-label="Total de leads">
-      {{ leadCount }} leads
-    </span>
+    <div class="header__actions">
+      <span class="header__badge" aria-label="Total de leads">
+        {{ leadCount }} leads
+      </span>
+      <button class="header__sign-out" type="button" (click)="signedOut.emit()">Sair</button>
+    </div>
   </div>
 </header>

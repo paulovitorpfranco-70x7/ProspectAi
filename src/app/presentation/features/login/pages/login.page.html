@@ -1,0 +1,21 @@
+<section class="login-page">
+  <h1 class="login-page__title">Entrar</h1>
+
+  <form class="login-page__form" (submit)="$event.preventDefault(); submit()">
+    <app-input label="E-mail" type="email" [value]="email()" (valueChange)="email.set($event)" />
+    <app-input
+      label="Senha"
+      type="password"
+      [value]="password()"
+      (valueChange)="password.set($event)"
+    />
+
+    @if (error()) {
+      <p class="login-page__error" role="alert">{{ error() }}</p>
+    }
+
+    <app-button type="submit" [disabled]="loading() || !email().trim() || !password()">
+      {{ loading() ? 'Entrando...' : 'Entrar' }}
+    </app-button>
+  </form>
+</section>

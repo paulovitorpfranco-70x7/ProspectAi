@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injector, runInInjectionContext } from '@angular/core';
 import { of, throwError } from 'rxjs';
+import { AUTH_SESSION } from '@application/auth/auth-session';
 import { PlaceFinderUnavailableError } from '@domain/lead/errors/place-finder-unavailable.error';
 import { Sector } from '@domain/lead/value-objects/sector.vo';
 import { EDGE_FUNCTIONS_URL } from '../config/environment.config';
@@ -13,23 +14,29 @@ function makeHttpClientMock(): jest.Mocked<Pick<HttpClient, 'post'>> {
 }
 
 function makeService(http: jest.Mocked<Pick<HttpClient, 'post'>>): PlaceFinderHttpService {
-  const injector = Injector.create({ providers: [{ provide: HttpClient, useValue: http }] });
+  const injector = Injector.create({
+    providers: [
+      { provide: HttpClient, useValue: http },
+      { provide: AUTH_SESSION, useValue: { accessToken: async () => 'token-da-pessoa' } },
+    ],
+  });
 
   return runInInjectionContext(injector, () => new PlaceFinderHttpService());
 }
 
 describe('PlaceFinderHttpService', () => {
-  it('should POST to Edge Function URL with sector and city', async () => {
+  it('should POST sector and city with the token of who is logged in', async () => {
     const http = makeHttpClientMock();
     http.post.mockReturnValueOnce(of([]));
     const service = makeService(http);
 
     await service.search({ sector: Sector.create('Clínicas & Consultórios'), city: 'Niterói' });
 
-    expect(http.post).toHaveBeenCalledWith(`${EDGE_FUNCTIONS_URL}/places-search`, {
-      sector: 'Clínicas & Consultórios',
-      city: 'Niterói',
-    });
+    expect(http.post).toHaveBeenCalledWith(
+      `${EDGE_FUNCTIONS_URL}/places-search`,
+      { sector: 'Clínicas & Consultórios', city: 'Niterói' },
+      { headers: { Authorization: 'Bearer token-da-pessoa' } },
+    );
   });
 
   it('should map Edge Function response via mapper', async () => {

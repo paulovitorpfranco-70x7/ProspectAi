@@ -107,9 +107,25 @@ function expectLeadValues(actual: Lead, expected: Lead): void {
   expect(actual.createdAt.toISOString()).toBe(expected.createdAt.toISOString());
 }
 
-describe('LeadSupabaseRepository', () => {
+// Estes testes gravam em um Supabase local e precisam de um usuário nele.
+// Sem as variáveis, são pulados em vez de falhar.
+const { SUPABASE_TEST_EMAIL: email, SUPABASE_TEST_PASSWORD: password } = process.env;
+const describeWithSupabase = email && password ? describe : describe.skip;
+
+describeWithSupabase('LeadSupabaseRepository', () => {
   const supabase = createClient<Database>(SUPABASE_URL, SUPABASE_ANON_KEY);
   const repository = makeRepository(supabase);
+
+  beforeAll(async () => {
+    const { error } = await supabase.auth.signInWithPassword({
+      email: email ?? '',
+      password: password ?? '',
+    });
+
+    if (error !== null) {
+      throw error;
+    }
+  });
 
   beforeEach(async () => {
     const { error } = await supabase

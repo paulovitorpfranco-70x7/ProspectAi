@@ -1,5 +1,7 @@
-<app-header [leadCount]="0" />
-<app-nav />
+@if (session.isLoggedIn()) {
+  <app-header [leadCount]="0" (signedOut)="signOut()" />
+  <app-nav />
+}
 <main>
   <router-outlet />
 </main>
