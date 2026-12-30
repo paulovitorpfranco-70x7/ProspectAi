@@ -33,7 +33,7 @@ interface DemoLead {
 
 const DEMO_LEADS: readonly DemoLead[] = [
   {
-    name: 'Unhas Lumidor',
+    name: 'Unhas Nelvora',
     sector: 'Nail Designers',
     status: 'novo',
     website: 'none',
@@ -43,7 +43,7 @@ const DEMO_LEADS: readonly DemoLead[] = [
     createdDaysAgo: 1,
   },
   {
-    name: 'Barbearia Quimbrel',
+    name: 'Barbearia Trambiel',
     sector: 'Salões & Barbearias',
     status: 'novo',
     website: 'none',
@@ -53,7 +53,7 @@ const DEMO_LEADS: readonly DemoLead[] = [
     createdDaysAgo: 2,
   },
   {
-    name: 'Estética Veltara',
+    name: 'Estética Ludrine',
     sector: 'Clínicas de Estética',
     status: 'novo',
     website: 'weak',
@@ -63,7 +63,7 @@ const DEMO_LEADS: readonly DemoLead[] = [
     createdDaysAgo: 2,
   },
   {
-    name: 'Pet Morvila',
+    name: 'Pet Fofuriz',
     sector: 'Clínicas Veterinárias & Pet',
     status: 'contatado',
     website: 'none',
@@ -74,7 +74,7 @@ const DEMO_LEADS: readonly DemoLead[] = [
     sent: { stage: 'm1a_permissao', daysAgo: 2 },
   },
   {
-    name: 'Oficina Caldrim',
+    name: 'Oficina Torkeval',
     sector: 'Oficinas Mecânicas',
     status: 'contatado',
     website: 'none',
@@ -85,7 +85,7 @@ const DEMO_LEADS: readonly DemoLead[] = [
     sent: { stage: 'f1_d2', daysAgo: 3 },
   },
   {
-    name: 'Restaurante Brisalto',
+    name: 'Restaurante Sabrelim',
     sector: 'Restaurantes',
     status: 'contatado',
     website: 'weak',
@@ -96,7 +96,7 @@ const DEMO_LEADS: readonly DemoLead[] = [
     sent: { stage: 'm1a_permissao', daysAgo: 0 },
   },
   {
-    name: 'Odonto Fenarque',
+    name: 'Odonto Mirvelo',
     sector: 'Odontologia',
     status: 'respondeu',
     website: 'none',
@@ -107,7 +107,7 @@ const DEMO_LEADS: readonly DemoLead[] = [
     sent: { stage: 'm3_descoberta', daysAgo: 1 },
   },
   {
-    name: 'Academia Tavorna',
+    name: 'Academia Vigorath',
     sector: 'Academias & Estúdios',
     status: 'proposta',
     website: 'weak',
@@ -118,7 +118,7 @@ const DEMO_LEADS: readonly DemoLead[] = [
     sent: { stage: 'm4_proposta', daysAgo: 2 },
   },
   {
-    name: 'Padaria Drovena',
+    name: 'Padaria Miolenda',
     sector: 'Padarias & Confeitarias',
     status: 'fechado',
     website: 'none',
@@ -129,7 +129,7 @@ const DEMO_LEADS: readonly DemoLead[] = [
     sent: { stage: 'm4_proposta', daysAgo: 10 },
   },
   {
-    name: 'Curso Pelimar',
+    name: 'Curso Letrivane',
     sector: 'Escolas & Cursos',
     status: 'perdido',
     website: 'weak',

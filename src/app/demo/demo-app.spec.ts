@@ -1,5 +1,5 @@
 import { TestBed } from '@angular/core/testing';
-import { provideRouter } from '@angular/router';
+import { provideRouter, Router } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { LEAD_REPOSITORY } from '@application/lead';
 import { appRoutes } from '../app.routes';
@@ -8,6 +8,7 @@ import { DemoApp } from './demo-app';
 import { WHATSAPP_NOTICE } from './demo-contact-dispatcher';
 import { DemoNotice } from './demo-notice';
 import { DEMO_PROVIDERS } from './demo-providers';
+import { INVENTED_NAMES } from './invented-data';
 
 async function open(path: string): Promise<{ page: HTMLElement; settle: () => Promise<void> }> {
   const harness = await RouterTestingHarness.create(path);
@@ -129,10 +130,12 @@ describe('Demonstração', () => {
       expect(lead.contactInfo.getPhone()?.getValue()).toMatch(/^210\d{8}$/);
       expect(lead.contactInfo.getEmail()?.getValue()).toMatch(/\.example$/);
       expect(lead.instagramHandle ?? '-').toContain('-');
+      // Os exemplos do início não repetem o nome de uma empresa que a busca inventa
+      expect(INVENTED_NAMES).not.toContain(lead.businessName.getValue().split(' ').at(-1));
     }
   });
 
-  it('should say that the data is invented and keep Instagram closed', () => {
+  it('should say that the data is invented and keep Instagram closed', async () => {
     const fixture = TestBed.createComponent(DemoApp);
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('as empresas são inventadas');
@@ -146,5 +149,8 @@ describe('Demonstração', () => {
 
     expect(event.defaultPrevented).toBe(true);
     expect(TestBed.inject(DemoNotice).text()).toContain('Instagram');
+
+    await TestBed.inject(Router).navigateByUrl('/fila');
+    expect(TestBed.inject(DemoNotice).text()).toBeNull();
   });
 });
