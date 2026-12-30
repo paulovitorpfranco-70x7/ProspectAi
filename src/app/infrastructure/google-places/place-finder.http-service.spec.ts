@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { Injector, runInInjectionContext } from '@angular/core';
 import { of, throwError } from 'rxjs';
 import { AUTH_SESSION } from '@application/auth/auth-session';
@@ -93,6 +93,20 @@ describe('PlaceFinderHttpService', () => {
     await expect(
       service.search({ sector: Sector.create('Clínicas & Consultórios'), city: 'Niterói' }),
     ).rejects.toBeInstanceOf(PlaceFinderUnavailableError);
+  });
+
+  it.each([
+    [401, 'A busca não funcionou: seu login não foi aceito. Saia e entre de novo (código 401).'],
+    [502, 'A busca não funcionou: o Google recusou a consulta (código 502).'],
+    [418, 'A busca não funcionou: o servidor respondeu com erro (código 418).'],
+  ])('should explain HTTP status %i in plain words', async (status, message) => {
+    const http = makeHttpClientMock();
+    http.post.mockReturnValueOnce(throwError(() => new HttpErrorResponse({ status })));
+    const service = makeService(http);
+
+    await expect(
+      service.search({ sector: Sector.create('Clínicas & Consultórios'), city: 'Niterói' }),
+    ).rejects.toThrow(message);
   });
 
   it('should throw PlaceFinderUnavailableError on network error', async () => {
