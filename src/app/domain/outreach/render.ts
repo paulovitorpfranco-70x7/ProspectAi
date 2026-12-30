@@ -37,6 +37,8 @@ export function renderTemplate(
 
   if (ctx.primeiroNome === null) {
     rendered = rendered
+      // Quem abre com o nome da pessoa passa a abrir com a palavra seguinte, em maiúscula
+      .replace(/^{{primeiro_nome}}\s*,\s*(\S)/, (_match, first: string) => first.toUpperCase())
       .replace(/,\s*{{primeiro_nome}}/g, '')
       .replace(/{{primeiro_nome}}\s*,\s*/g, '');
   }

@@ -41,6 +41,15 @@ describe('renderTemplate', () => {
   );
 
   it.each([
+    [CADENCE_TEMPLATES.f3_d12[0], 'Vou tirar a página do ar'],
+    [F1_D2_TEMPLATES.B, 'Ajustei a página'],
+  ])('should start with a capital letter when there is no first name', (template = '', start) => {
+    const rendered = renderTemplate(template, { ...COMPLETE_CONTEXT, primeiroNome: null });
+
+    expect(rendered.startsWith(start)).toBe(true);
+  });
+
+  it.each([
     ['tem_reputacao', 'Reputação'],
     ['tem_bairro', 'Bairro'],
     ['tem_preview', 'Preview'],
