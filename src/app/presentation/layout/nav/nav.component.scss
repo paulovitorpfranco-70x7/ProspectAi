@@ -37,3 +37,20 @@
   background: rgba(99,102,241,0.2);
   color: #818cf8;
 }
+
+// No celular, os quatro itens dividem a largura e o ícone fica em cima do nome
+@media (max-width: 640px) {
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-xs);
+    padding: var(--space-sm);
+  }
+
+  .nav-btn {
+    flex-direction: column;
+    gap: var(--space-xs);
+    padding: var(--space-sm) var(--space-xs);
+    font-size: 0.8125rem;
+  }
+}

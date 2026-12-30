@@ -29,6 +29,18 @@ describe('renderTemplate', () => {
   });
 
   it.each([
+    ['Carlos', 'Fala, Carlos, só pra não deixar em aberto'],
+    [null, 'Fala, só pra não deixar em aberto'],
+  ])(
+    'should keep the comma after the greeting when the first name is %s',
+    (primeiroNome, start) => {
+      const [template = ''] = CADENCE_TEMPLATES.f2_d5;
+
+      expect(renderTemplate(template, { ...COMPLETE_CONTEXT, primeiroNome })).toContain(start);
+    },
+  );
+
+  it.each([
     ['tem_reputacao', 'Reputação'],
     ['tem_bairro', 'Bairro'],
     ['tem_preview', 'Preview'],

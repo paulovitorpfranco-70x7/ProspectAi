@@ -34,7 +34,7 @@ describe('ContactInfo', () => {
       ContactInfoEmptyError,
     );
     expect(() => ContactInfo.create({ phone: null, email: null })).toThrow(
-      'ContactInfo precisa de pelo menos telefone OU e-mail.',
+      'Falta um telefone ou e-mail para contato.',
     );
   });
 

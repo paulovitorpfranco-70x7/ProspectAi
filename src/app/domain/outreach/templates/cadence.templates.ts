@@ -123,7 +123,7 @@ Tem versão com galeria, página de serviços e agendamento também, mas pro que
   ],
   f1_d2: [F1_D2_TEMPLATES.A, F1_D2_TEMPLATES.B],
   f2_d5: [
-    `Fala {{primeiro_nome}}, só pra não deixar em aberto: faz sentido pra vocês ou deixo quieto?`,
+    `Fala, {{primeiro_nome}}, só pra não deixar em aberto: faz sentido pra vocês ou deixo quieto?`,
   ],
   f3_d12: [
     `{{primeiro_nome}}, vou tirar a página do ar semana que vem.
