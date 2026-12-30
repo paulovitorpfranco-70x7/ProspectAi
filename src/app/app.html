@@ -1,5 +1,5 @@
 @if (session.isLoggedIn()) {
-  <app-header [leadCount]="0" (signedOut)="signOut()" />
+  <app-header (signedOut)="signOut()" />
   <app-nav />
 }
 <main>

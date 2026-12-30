@@ -5,7 +5,7 @@
       @if (item.lead) {
         <p class="result-card__meta">{{ item.lead.city }} · {{ item.lead.sector }}</p>
       }
-      @if (item.skipReason) {
+      @if (item.itemStatus === 'skipped_invalid') {
         <p class="result-card__meta">{{ item.skipReason }}</p>
       }
     </div>

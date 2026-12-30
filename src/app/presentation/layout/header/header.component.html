@@ -1,15 +1,14 @@
 <header class="header">
   <div class="header__inner">
-    <a class="header__brand" href="/" aria-label="ProspectAI">
+    <a class="header__brand" routerLink="/" aria-label="ProspectAI">
       <span class="header__brand-icon" aria-hidden="true">🎯</span>
       <span>ProspectAI</span>
     </a>
 
     <div class="header__actions">
-      <span class="header__badge" aria-label="Total de leads">
-        {{ leadCount }} leads
-      </span>
-      <button class="header__sign-out" type="button" (click)="signedOut.emit()">Sair</button>
+      <button class="header__sign-out" type="button" (click)="signedOut.emit()">
+        {{ signOutLabel }}
+      </button>
     </div>
   </div>
 </header>
