@@ -4,6 +4,12 @@ Ferramenta pessoal para encontrar negócios locais sem site e organizar a aborda
 
 > **Projeto pessoal em desenvolvimento.** Uso de uma pessoa só; não é um produto à venda.
 
+## Demonstração
+
+**[Abrir a demonstração](https://paulovitorpfranco-70x7.github.io/ProspectAi/)**, sem conta e sem instalar nada.
+
+As empresas são inventadas, a busca é simulada e nenhuma mensagem é enviada. As telas e as regras são as mesmas do sistema; só mudam as pontas que falariam com o Supabase, o Google e o WhatsApp ([`src/app/demo`](src/app/demo)).
+
 ## O problema
 
 Prospectar cliente para desenvolvimento de sites é um trabalho manual: procurar negócios no mapa, ver quem não tem site, anotar o telefone e lembrar de retomar o contato. O sistema junta essas etapas.
@@ -59,6 +65,13 @@ A busca precisa de uma chave do Google Places. Guarde `GOOGLE_PLACES_API_KEY=sua
 
 ```bash
 supabase functions serve --env-file supabase/.env.local
+```
+
+Para abrir só a demonstração, sem Docker nem Supabase:
+
+```bash
+pnpm install
+pnpm start:demo
 ```
 
 ## Testes

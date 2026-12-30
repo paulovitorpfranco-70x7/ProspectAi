@@ -82,6 +82,23 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "demo": {
+              "browser": "src/main.demo.ts",
+              "index": {
+                "input": "src/app/demo/index.html",
+                "output": "index.html"
+              },
+              "outputPath": "dist/demo",
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "fonts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                }
+              }
             }
           },
           "defaultConfiguration": "production"
@@ -94,6 +111,9 @@
             },
             "development": {
               "buildTarget": "prospect-ai:build:development"
+            },
+            "demo": {
+              "buildTarget": "prospect-ai:build:demo"
             }
           },
           "defaultConfiguration": "development"

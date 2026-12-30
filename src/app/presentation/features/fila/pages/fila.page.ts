@@ -1,5 +1,6 @@
 import { Component, OnInit, inject } from '@angular/core';
 import type { OutreachQueueItem } from '@application/outreach/outreach-queue.service';
+import { OPEN_EXTERNAL_URL } from '@application/shared/open-external-url.token';
 import { STAGE_LABELS } from '@domain/outreach/types';
 import { BadgeComponent } from '@presentation/shared/components/badge/badge.component';
 import { ButtonComponent } from '@presentation/shared/components/button/button.component';
@@ -17,6 +18,7 @@ import { FilaStore } from '../store/fila.store';
 })
 export class FilaPage implements OnInit {
   protected readonly store = inject(FilaStore);
+  private readonly openExternalUrl = inject(OPEN_EXTERNAL_URL);
   protected readonly stageLabels = STAGE_LABELS;
 
   ngOnInit(): void {
@@ -39,7 +41,7 @@ export class FilaPage implements OnInit {
     }
 
     const copyOperation = navigator.clipboard.writeText(item.mensagemRenderizada);
-    window.open(item.whatsappUrl, '_blank', 'noopener,noreferrer');
+    this.openExternalUrl(item.whatsappUrl);
     this.store.markOutreachAwaitingConfirmation(item);
     await copyOperation;
   }

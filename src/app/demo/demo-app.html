@@ -1,0 +1,18 @@
+<p class="demo-banner" role="note">
+  <strong>Demonstração:</strong> as empresas são inventadas e nada é enviado. Ao recarregar a
+  página, tudo volta ao início.
+  <a href="https://github.com/paulovitorpfranco-70x7/ProspectAi">Ver o código</a>
+</p>
+<app-header signOutLabel="Recomeçar" (signedOut)="restart()" />
+<app-nav />
+<main>
+  <router-outlet />
+</main>
+<div aria-live="polite">
+  @if (notice.text(); as text) {
+    <div class="demo-notice">
+      <p>{{ text }}</p>
+      <button type="button" (click)="notice.close()">Entendi</button>
+    </div>
+  }
+</div>
